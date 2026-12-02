@@ -8,3 +8,4 @@ local function Run(Command, ...)
 end
 
 Run("cd Linuxium; lua Build.lua")
+Run("cp Linuxium/Linuxium.wasm Web/")

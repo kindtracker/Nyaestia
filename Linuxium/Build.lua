@@ -5,13 +5,18 @@ local Assembler = "wat2wasm"
 local Linker = "wasm-ld"
 
 local CFlags =
-	"-O0 -g -ffreestanding -fno-builtin -nostdlib -nostdinc -Wall -Wextra -I. -ILibc -IKernel/Libc -Wno-unused-function"
+	"-O0 -g -ffreestanding -fno-builtin -nostdlib -nostdinc -Wall -Wextra -I. -ILibc -IKernel/Libc -isystem ~/.emsdk/upstream/emscripten/cache/sysroot/include -Wno-unused-function"
 
 local LDFlags = "--no-entry"
 
 local CFiles = {
 	"Kernel/Main.c",
 	"Kernel/Graphics/FrameBuffer.c",
+	"Kernel/MemoryManagent/pMemory.c",
+	"Libc/stdio.c",
+	"Libc/stdlib.c",
+	"Libc/string.c",
+	"Drivers/WasmGpu.c",
 }
 
 local AssemblyFiles = {

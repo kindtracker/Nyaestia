@@ -15,8 +15,6 @@ typedef unsigned long long uint64_t;
 typedef signed int intptr_t;
 typedef unsigned int uintptr_t;
 
-typedef unsigned int size_t;
-
 #define INT8_MIN (-128)
 #define INT8_MAX 127
 #define UINT8_MAX 255

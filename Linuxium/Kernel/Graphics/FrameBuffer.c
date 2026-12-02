@@ -1,11 +1,12 @@
+#include <Drivers/WasmGpu.h>
 #include <Include/Linuxium.h>
 #include <Kernel/Graphics/FrameBuffer.h>
 
-#include <Drivers/WasmGpu.h>
+#include <stdlib.h>
 
 FrameBufferType *InitializeFrameBuffer(void) {
   FrameBufferType *FrameBuffer = malloc(sizeof(FrameBufferType));
-  FrameBuffer->FrameBuffer = GpuGetFrameBuffer();
+  FrameBuffer->FrameBuffer = (void *)GpuGetFrameBuffer();
   FrameBuffer->Width = GpuGetWidth();
   FrameBuffer->Height = GpuGetHeight();
 

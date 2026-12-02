@@ -7,7 +7,7 @@ local Linker = "wasm-ld"
 local CFlags =
 	"-O0 -g -ffreestanding -fno-builtin -nostdlib -nostdinc -Wall -Wextra -I. -ILibc -IKernel/Libc -isystem ~/.emsdk/upstream/emscripten/cache/sysroot/include -Wno-unused-function"
 
-local LDFlags = "--no-entry"
+local LDFlags = "--no-entry --export-memory"
 
 local CFiles = {
 	"Kernel/Main.c",
@@ -26,6 +26,8 @@ local AssemblyFiles = {
 local function Run(Command, ...)
 	Command = string.format(Command, ...)
 	local Success = os.execute(Command)
+
+	print(Command)
 
 	if Success ~= true and Success ~= 0 then
 		os.exit(1)

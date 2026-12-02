@@ -2,11 +2,11 @@
 #include <emscripten.h>
 #include <stdint.h>
 
-EM_IMPORT(GetFrameBuffer)
-uint8_t *GpuGetFrameBuffer(void);
-
-EM_IMPORT(GetWidth)
+EM_IMPORT(GpuGetWidth)
 uint32_t GpuGetWidth(void);
 
-EM_IMPORT(GetHeight)
+EM_IMPORT(GpuGetHeight)
 uint32_t GpuGetHeight(void);
+
+EM_IMPORT(GpuUpdateFrame)
+void GpuUpdateFrame(uint8_t *Pointer, uint32_t Width, uint32_t Height);

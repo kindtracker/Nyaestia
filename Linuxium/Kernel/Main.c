@@ -9,5 +9,7 @@ int LinuxiumBoot(int Argc, char *Argv[]) {
 
   PutPixel(FrameBuffer, 0, 0, _Color(255, 0, 0));
 
+  UpdateFrameBuffer(FrameBuffer);
+
   return 0;
 }

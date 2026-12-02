@@ -2,9 +2,10 @@ local lfs = require("lfs")
 
 local SourceFolders = {
 	"Source",
+	"Vendors",
 }
 
-local IncludeFolders = {}
+local IncludeFolders = { "Source", "Vendors" }
 
 local CCompiler = "cc"
 
@@ -49,8 +50,10 @@ function Execute(Command)
 	return Success
 end
 
-CFlags = CFlags .. " -fsanitize=" .. Sanitizers
-LDFlags = LDFlags .. " -fsanitize=" .. Sanitizers
+if Sanitizers ~= "" then
+	CFlags = CFlags .. " -fsanitize=" .. Sanitizers
+	LDFlags = LDFlags .. " -fsanitize=" .. Sanitizers
+end
 
 lfs.mkdir("Build")
 local ObjectFiles = {}

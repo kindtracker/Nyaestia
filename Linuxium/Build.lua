@@ -11,6 +11,7 @@ local LDFlags = "--no-entry"
 
 local CFiles = {
 	"Kernel/Main.c",
+	"Kernel/Graphics/FrameBuffer.c",
 }
 
 local AssemblyFiles = {

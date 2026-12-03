@@ -4,13 +4,26 @@
 
 #include <stdlib.h>
 
+static uint32_t OldWidth = 0;
+static uint32_t OldHeight = 0;
+
 FrameBufferType *InitializeFrameBuffer(void) {
+  uint32_t Width = GpuGetWidth();
+  uint32_t Height = GpuGetHeight();
+
+  if ((OldWidth == Width && OldHeight == Height) && OldWidth != 0) {
+    return NULL;
+  }
+
   FrameBufferType *FrameBuffer = malloc(sizeof(FrameBufferType));
-  FrameBuffer->Width = GpuGetWidth();
-  FrameBuffer->Height = GpuGetHeight();
+  FrameBuffer->Width = Width;
+  FrameBuffer->Height = Height;
   FrameBuffer->Bps = 3;
   FrameBuffer->FrameBuffer =
       malloc(FrameBuffer->Width * FrameBuffer->Height * FrameBuffer->Bps);
+
+  OldWidth = Width;
+  OldHeight = Height;
 
   return FrameBuffer;
 }

@@ -48,6 +48,11 @@ async function Main() {
   Resize();
 
   Linuxium.exports.Boot(0, 0);
+
+  while (true) {
+    Linuxium.exports.Update();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
 }
 
 window.addEventListener("resize", Resize);

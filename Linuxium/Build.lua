@@ -2,12 +2,12 @@ local Prefix = ""
 
 local CCompiler = "emcc"
 local Assembler = "wat2wasm"
-local Linker = "wasm-ld"
+local Linker = "emcc"
 
 local CFlags =
 	"-O0 -g -ffreestanding -fno-builtin -nostdlib -nostdinc -Wall -Wextra -I. -ILibc -IKernel/Libc -isystem ~/.emsdk/upstream/emscripten/cache/sysroot/include -Wno-unused-function"
 
-local LDFlags = "--no-entry --export-memory"
+local LDFlags = "-O0 -g -sSTANDALONE_WASM --no-entry"
 
 local CFiles = {
 	"Kernel/Main.c",

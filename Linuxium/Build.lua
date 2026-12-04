@@ -12,7 +12,10 @@ local LDFlags = "-O0 -g -sSTANDALONE_WASM --no-entry"
 local CFiles = {
 	"Kernel/Main.c",
 	"Kernel/Graphics/FrameBuffer.c",
+	"Kernel/Graphics/Font.c",
 	"Kernel/MemoryManagent/pMemory.c",
+	"Kernel/Terminal/Terminal.c",
+	"Kernel/Libc/stdio.c",
 	"Libc/stdio.c",
 	"Libc/stdlib.c",
 	"Libc/string.c",

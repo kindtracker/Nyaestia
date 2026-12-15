@@ -5,7 +5,7 @@
   --TopbarHeight: calc(24px * 1.1);
   --ArrowLeft: calc(var(--TopbarHeight) / 2);
   --ArrowMargin: 4px;
-  --Text: #fff;
+  --Text: white;
   --Font: 'Comic Sans MS', 'Comic Relief', 'Inter', Arial, Helvetica, cursive, sans-serif;
   --TabSizeScale: calc(var(--SidebarWidth) / (128px - 16px));
   --TabFontSize: calc(var(--TabSizeScale) * 14px);
@@ -14,13 +14,15 @@
 
 * {
   box-sizing: border-box;
+  font-family: var(--Font);
+  color: white;
 }
 
 body {
   margin: 0;
-  background-color: #432a2a;
   overflow: hidden;
   font-family: var(--Font);
+  background-color: #382323;
 }
 
 .Sidebar {
@@ -41,6 +43,7 @@ body {
   height: 100%;
   cursor: ew-resize;
   user-select: none;
+  border-radius: 32px;
 }
 
 .SidebarResize:hover {
@@ -63,7 +66,7 @@ body {
 
 .Tab:hover {
   background-color: #432a2a;
-  cursor: default;
+  cursor: pointer;
   user-select: none;
 }
 
@@ -74,7 +77,7 @@ body {
   object-fit: contain;
   margin-right: 4px;
   margin-left: 4px;
-  margin-top: 6px;
+  margin-top: -2px;
   margin-bottom: 6px;
 }
 
@@ -89,6 +92,10 @@ body {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.Tab.Active {
+  background-color: #432a2a;
 }
 
 .Topbar {
@@ -118,7 +125,7 @@ body {
   margin-bottom: 4px;
   border-radius: 6px;
   background-color: #4d3131;
-  color: #fff;
+  color: white;
   border: 2px solid #503535;
   justify-content: center;
   font-size: calc(var(--TopbarHeight) / 2);
@@ -140,4 +147,10 @@ body {
   width: calc(100vw - var(--SidebarWidth));
   height: calc(100vh - var(--TopbarHeight));
   overflow: auto;
+  background-color: #432a2a;
+  background-clip: padding-box;
+}
+
+.TabContent[hidden] {
+  display: none;
 }

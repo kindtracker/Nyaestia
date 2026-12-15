@@ -1,10 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief&display=swap');
+
 :root {
   --SidebarWidth: calc(64px * 2);
-  --TopbarHeight: 240px;
+  --TopbarHeight: calc(24px * 1.1);
   --ArrowLeft: calc(var(--TopbarHeight) / 2);
   --ArrowMargin: 4px;
   --Text: #fff;
-  --Font: "Inter", Arial, Helvetica, sans-serif;
+  --Font: 'Comic Sans MS', 'Comic Relief', 'Inter', Arial, Helvetica, cursive, sans-serif;
   --TabSizeScale: calc(var(--SidebarWidth) / (128px - 16px));
   --TabFontSize: calc(var(--TabSizeScale) * 14px);
   --TabImageSize: calc(var(--TabSizeScale) * 16px);
@@ -29,6 +31,20 @@ body {
   height: calc(100vh - var(--TopbarHeight));
   background-color: #382323;
   overflow-x: hidden;
+}
+
+.SidebarResize {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.SidebarResize:hover {
+  background-color: #805050;
 }
 
 .Tab {
@@ -97,13 +113,16 @@ body {
 .Urlbar {
   width: 100%;
   margin-left: calc(var(--ArrowLeft) + 16px);
-  margin-right: 4px;
+  margin-right: calc(var(--ArrowLeft) + 16px);
   margin-top: 4px;
   margin-bottom: 4px;
-  border-radius: 12px;
+  border-radius: 6px;
   background-color: #4d3131;
   color: #fff;
   border: 2px solid #503535;
+  justify-content: center;
+  font-size: calc(var(--TopbarHeight) / 2);
+  font-family: var(--Font);
 }
 
 .Urlbar:focus {

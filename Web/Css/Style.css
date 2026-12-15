@@ -1,0 +1,124 @@
+:root {
+  --SidebarWidth: calc(64px * 2);
+  --TopbarHeight: 240px;
+  --ArrowLeft: calc(var(--TopbarHeight) / 2);
+  --ArrowMargin: 4px;
+  --Text: #fff;
+  --Font: "Inter", Arial, Helvetica, sans-serif;
+  --TabSizeScale: calc(var(--SidebarWidth) / (128px - 16px));
+  --TabFontSize: calc(var(--TabSizeScale) * 14px);
+  --TabImageSize: calc(var(--TabSizeScale) * 16px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #432a2a;
+  overflow: hidden;
+  font-family: var(--Font);
+}
+
+.Sidebar {
+  position: absolute;
+  left: 0;
+  top: var(--TopbarHeight);
+  width: var(--SidebarWidth);
+  height: calc(100vh - var(--TopbarHeight));
+  background-color: #382323;
+  overflow-x: hidden;
+}
+
+.Tab {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 8px);
+  margin-left: 4px;
+  margin-right: 4px;
+  font-size: var(--TabFontSize);
+  color: var(--Text);
+  font-family: var(--Font);
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+
+.Tab:hover {
+  background-color: #432a2a;
+  cursor: default;
+  user-select: none;
+}
+
+.Tab img {
+  width: var(--TabImageSize);
+  height: var(--TabImageSize);
+  flex-shrink: 0;
+  object-fit: contain;
+  margin-right: 4px;
+  margin-left: 4px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.Tab img:not([src]) {
+  visibility: hidden;
+  width: 0;
+}
+
+.Tab span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.Topbar {
+  display: flex;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: var(--TopbarHeight);
+  background-color: #382323;
+}
+
+.Topbar i {
+  position: relative;
+  color: #675151 !important;
+  left: var(--ArrowLeft);
+  top: 25%;
+  font-size: calc(var(--TopbarHeight) / 2);
+  margin-left: var(--ArrowMargin);
+}
+
+.Urlbar {
+  width: 100%;
+  margin-left: calc(var(--ArrowLeft) + 16px);
+  margin-right: 4px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  background-color: #4d3131;
+  color: #fff;
+  border: 2px solid #503535;
+}
+
+.Urlbar:focus {
+  outline: none;
+  border-color: #805050;
+}
+
+.TabContent {
+  position: absolute;
+  border-left: #433132 2px solid;
+  border-top: #433132 2px solid;
+  border-top-left-radius: 24px;
+  left: var(--SidebarWidth);
+  top: var(--TopbarHeight);
+  width: calc(100vw - var(--SidebarWidth));
+  height: calc(100vh - var(--TopbarHeight));
+  overflow: auto;
+}

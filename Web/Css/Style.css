@@ -18,6 +18,10 @@
   color: white;
 }
 
+*[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   overflow: hidden;
@@ -57,7 +61,6 @@ body {
   margin-left: 4px;
   margin-right: 4px;
   font-size: var(--TabFontSize);
-  color: var(--Text);
   font-family: var(--Font);
   overflow: hidden;
   white-space: nowrap;
@@ -94,7 +97,7 @@ body {
   text-overflow: ellipsis;
 }
 
-.Tab.Active {
+.Tab.active {
   background-color: #432a2a;
 }
 
@@ -125,7 +128,6 @@ body {
   margin-bottom: 4px;
   border-radius: 6px;
   background-color: #4d3131;
-  color: white;
   border: 2px solid #503535;
   justify-content: center;
   font-size: calc(var(--TopbarHeight) / 2);
@@ -151,6 +153,28 @@ body {
   background-clip: padding-box;
 }
 
-.TabContent[hidden] {
-  display: none;
+.ContextMenu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  background-color: #553535;
+  border-radius: 6px;
+  border: solid 2px #5d4142;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0px;
+}
+
+.ContextMenu button {
+  margin-left: 8px;
+  margin-right: 8px;
+  background-color: #553535;
+  border: none;
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.ContextMenu button:hover {
+  background-color: #5d4142;
 }
